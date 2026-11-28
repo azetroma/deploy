@@ -15,9 +15,41 @@
         </div>
         <div>
           <style>
-            .icons-menu i {
-              padding: 14px;
+            .icons-menu .clusterize-content {
+              box-sizing: border-box;
+              display: block !important;
+              width: 500px !important;
+              min-width: 500px;
+              margin: 0 !important;
+            }
+            .icons-menu .icon-grid-row {
+              box-sizing: border-box;
+              display: grid;
+              grid-template-columns: repeat(13, minmax(0, 1fr));
+              direction: ltr;
+              width: 500px;
+              min-width: 500px;
+            }
+            .icons-menu .icon-grid-row .icon-option {
+              box-sizing: border-box;
+              display: flex !important;
+              align-items: center;
+              justify-content: center;
+              width: 100% !important;
+              height: 44px;
+              margin: 0 !important;
+              padding: 0 !important;
+            }
+            .icons-menu .icon-grid-row .icon-option > i {
+              box-sizing: border-box;
+              display: inline-flex !important;
+              align-items: center;
+              justify-content: center;
+              width: 100% !important;
+              margin: 0 !important;
+              padding: 0 !important;
               font-size: 16px;
+              line-height: 1;
             }
           </style>
           <div
@@ -25,7 +57,7 @@
             class="clusterize-scroll"
             style="max-height: 250px; overflow: auto; width: 500px"
           >
-            <table id="contentArea{{id}}" class="clusterize-content"></table>
+            <div id="contentArea{{id}}" class="clusterize-content"></div>
           </div>
         </div>
       </div>

@@ -489,30 +489,35 @@
 
                     .chart-picker-popup {
                         width: 740px !important;
-                        max-width: calc(100vw - 80px) !important;
-                        min-width: 420px !important;
+                        max-width: calc(100vw - 32px) !important;
+                        min-width: 0 !important;
+                        box-sizing: border-box;
+                        z-index: 2000 !important;
                     }
 
                     @media (max-width: 500px) {
                         .chart-picker-popup {
                             width: calc(100vw - 32px) !important;
                             max-width: calc(100vw - 32px) !important;
-                            min-width: calc(100vw - 32px) !important;
+                            min-width: 0 !important;
                         }
                     }
 
                     .chart-search-grid {
                         display: flex !important;
+                        flex-direction: row;
                         flex-wrap: wrap;
                         width: 100%;
+                        justify-content: flex-start;
                     }
 
                     .chart-search-grid > div {
-                        flex: 0 0 auto;
-                        width: 96px;
-                        height: 96px;
+                        flex: 0 1 88px;
+                        width: 88px;
+                        height: 88px;
+                        min-width: 0;
                         box-sizing: border-box;
-                        padding: 4px;
+                        padding: 2px;
                         display: flex;
                         align-items: center;
                         justify-content: center;
@@ -526,7 +531,7 @@
                         width: 100%;
                         height: 100%;
                         box-sizing: border-box;
-                        padding: 4px;
+                        padding: 2px;
                         cursor: pointer;
                         font-size: 13px;
                         position: relative;
@@ -543,9 +548,22 @@
 
                         .chart-type-item .icon {
                             width: 70px;
+                            max-width: 100%;
                             max-height: 70px;
                             object-fit: contain;
                         }
+
+                    @media (max-width: 500px) {
+                        .chart-search-grid > div {
+                            flex-basis: 68px;
+                            width: 68px;
+                            height: 68px;
+                        }
+
+                        .chart-type-item .icon {
+                            max-height: 54px;
+                        }
+                    }
 
                         .chart-type-item .title {
                             position: absolute;
@@ -568,8 +586,8 @@
 
                 <div class="chart-selector ui small button" ng-if="newChartEnable"> {{getChartName(expandedChartType) }}</div>
                 <div class="ui flowing basic admission popup chart-picker-popup" ng-if="newChartEnable" style="padding:0;">
-                    <div style="height:250px;overflow-y:auto;box-sizing:border-box; width:100%; max-width:900px;">
-                        <div class="ui mini form" style="padding:8px 8px 8px;">
+                    <div style="height:250px;overflow-y:auto;box-sizing:border-box; width:100%; max-width:100%;">
+                        <div class="ui mini form" style="padding:4px;">
                             <div class="field icon ui input fluid">
                                 <input type="text" autocomplete="off" ng-model="chartTypeSearch" ng-model-options="{ debounce: 500 }" placeholder="جستجوی نمودار..." />
                                 <i class="icon" ng-class="{remove: chartTypeSearch.length, search: !chartTypeSearch}" ng-click="chartTypeSearch = ''" style="cursor:pointer !important; pointer-events:all !important"></i>

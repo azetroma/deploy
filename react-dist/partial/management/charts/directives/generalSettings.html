@@ -188,8 +188,9 @@
         <div class="checkbox">
             <label class=""> <input type="checkbox" ng-model="model.sortMeasures" ng-change="change()" /> {{ 'مرتب کردن شاخص‌ها در حالت تجمیع' | translate }} </label>
         </div>
-    </div>
+    </div> 
 </div>
+
 
 <div class="prop-segment" ng-if="model.sort.enable" ng-show="!query.length || ('مرتب‌سازی براساس' | translate).indexOf(query)!=-1">
     <div class="form-row" layout="row" layout-align="start center">
@@ -213,7 +214,39 @@
         </div>
     </div>
 </div>
-
+<div class="ui secondary segment" ng-if="model.seriesPriority.length" ng-show="!query.length || ('ترتیب اولویت شاخص‌ها').indexOf(query)!=-1">
+    <div layout="row" layout-align="start center">
+        <b>:: ترتیب اولویت شاخص‌ها</b>
+        <span flex></span>
+    </div>
+    <div class="series-priority-sortable"
+         style="display:flex; flex-direction:column; width:100%; min-width:100%;"
+         series-priority-sortable="moveSeriesPriorityTo(fromIndex, toIndex)">
+        <div ng-repeat="series in model.seriesPriority track by $index"
+             class="item series-priority-item"
+             layout="row"
+             layout-align="start center"
+             style="display:flex; flex-direction:row; width:100%; min-width:100%; box-sizing:border-box;">
+            <!-- <span class="material-icons small small-size" style="cursor:move;" title="برای تغییر ترتیب بکشید" data-series-priority-handle>drag_indicator</span> -->
+            {{series}}
+            <span class="form-divider" style="display:block; flex:1 1 0%; min-width:0;"></span>
+            <div class="series-priority-color"
+                 ng-if="props.customChartSettingTemplat.showSeriesPriorityColor"
+                 layout="row"
+                 layout-align="center center"
+                 style="gap: 4px; margin-left: 4px;">
+                <color-picker-ngx model="model.seriesColors[series]" on-change="onSeriesColorChange(series, value)"></color-picker-ngx>
+                <i class="ui link icon close" ng-if="model.seriesColors[series]" ng-click="clearSeriesColor(series)" title="حذف رنگ"></i>
+            </div>
+            <div class="md-icon-button" style="padding:4px;" ng-click="moveSeriesPriority($index, -1)" ng-class="{disabled: $first}" title="انتقال شاخص به اولویت بالاتر">
+                <span class="material-icons small small-size pointer">keyboard_arrow_up</span>
+            </div>
+            <div class="md-icon-button" style="padding:4px;" ng-click="moveSeriesPriority($index, 1)" ng-class="{disabled: $last}" title="انتقال شاخص به اولویت پایین‌تر">
+                <span class="material-icons small small-size pointer">keyboard_arrow_down</span>
+            </div>
+        </div>
+    </div>
+</div>
 <div ng-show="license.chartExportApi">
     <div class="form-row" layout="row" layout-align="start center" ng-show="!query.length || ('خروجی داده‌های نمودار به صورت API' | translate).indexOf(query)!=-1">
         <div class="col-sm-offset-4 col-sm-8">
@@ -392,4 +425,3 @@
         <sm-dropdown class="selection search mini multiple" model="model.excelColumns" items="props.series" label="item" value="item"></sm-dropdown>
     </div>
 </div>
-
